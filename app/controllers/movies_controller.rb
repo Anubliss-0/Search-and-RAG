@@ -1,6 +1,10 @@
 class MoviesController < ApplicationController
   def index
-    @movies = Movie.all
+    if params[:query].present?
+      @movies = Movie.search(params[:query])
+    else
+      @movies = Movie.all
+    end
   end
 
   def show

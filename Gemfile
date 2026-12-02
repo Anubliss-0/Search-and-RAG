@@ -29,7 +29,7 @@ gem "solid_cable"
 
 gem "searchkick"
 gem "opensearch-ruby"
-
+gem "neighbor"
 gem "ruby_llm"
 
 # Reduces boot times through caching; required in config/boot.rb

@@ -10,4 +10,9 @@ class MoviesController < ApplicationController
   def show
     @movie = Movie.find(params[:id])
   end
+
+  def similar
+    @movie = Movie.find(params[:id])
+    @results = @movie.nearest_neighbors(:embedding, distance: "euclidean").first(3)
+  end
 end

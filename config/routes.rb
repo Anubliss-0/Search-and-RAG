@@ -1,6 +1,10 @@
 Rails.application.routes.draw do
   root to: "pages#home"
-  resources :movies, only: :index
+  resources :movies do
+    member do
+      get "similar"
+    end
+  end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

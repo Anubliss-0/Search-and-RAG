@@ -1,2 +1,5 @@
 <%= @movie.title %>
 <%= @movie.synopsis %>
+<%= turbo_frame_tag "similar" do %>
+    <%= link_to "Find similar", similar_movie_path(@movie) %>
+<% end %>

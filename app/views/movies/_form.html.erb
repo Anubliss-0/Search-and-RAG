@@ -1,0 +1,38 @@
+<%= form_with model: movie do |form| %>
+  <% if movie.errors.any? %>
+    <div>
+      <h2><%= pluralize(movie.errors.count, "error") %> prevented this movie from being saved:</h2>
+      <ul>
+        <% movie.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :title %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :year %>
+    <%= form.number_field :year %>
+  </div>
+
+  <div>
+    <%= form.label :director_id %>
+    <%= form.collection_select :director_id, Director.all, :id,
+          ->(d) { [d.first_name, d.last_name].compact.join(" ") },
+          include_blank: "Select an existing director" %>
+  </div>
+
+  <div>
+    <%= form.label :synopsis %>
+    <%= form.text_area :synopsis %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
